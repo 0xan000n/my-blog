@@ -1,0 +1,80 @@
+body:has(.page) {
+  background: #fff;
+}
+.page {
+  position: relative;
+  color-scheme: light;
+  background: #fff;
+  color: #161514;
+}
+.hero {
+  --s: min(100vw - 44px, 100svh - 216px, 720px);
+  padding-block: 60px 40px;
+}
+.stage {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  min-height: 300px;
+  margin: 0 auto;
+}
+.stroke {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(var(--s) * 0.7);
+  height: calc(var(--s) * 0.7);
+  translate: -50% -50%;
+}
+.portrait {
+  position: absolute !important;
+  inset: 50% auto auto 50%;
+  width: calc(var(--s) * 0.36);
+  translate: -50% -50%;
+}
+.portrait img {
+  filter: grayscale(1) contrast(1.08);
+}
+.word {
+  /* A little further out on the diagonals, where long words would meet the stroke. */
+  --r: calc(var(--s) * (0.337 + 0.025 * max(sin(2 * var(--a)), sin(-2 * var(--a)))));
+  position: absolute;
+  left: calc(50% + sin(var(--a)) * var(--r));
+  top: calc(50% - cos(var(--a)) * var(--r));
+  translate: calc(-50% + sin(var(--a)) * 50%) calc(-50% - cos(var(--a)) * 50%);
+  padding: 9px 4px;
+  font-size: clamp(16px, 2.6vw, 21px);
+  cursor: pointer;
+  transition: color 0.4s;
+}
+.word:hover,
+.word[aria-pressed='true'] {
+  color: #c2261b;
+}
+.word:focus-visible {
+  outline: 2px solid #c2261b;
+}
+.writing {
+  width: min(100% - 40px, 620px);
+  margin-inline: auto;
+  padding-block: 72px;
+}
+.writing h2 {
+  font-size: 28px;
+  margin-bottom: 28px;
+}
+.writing a {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  padding-block: 13px;
+  font-size: 19px;
+  line-height: 1.45;
+  transition: color 0.3s;
+}
+.writing a:hover {
+  color: #c2261b;
+}
+.writing time {
+  color: #6d6a66;
+  font-size: 16px;
+  line-height: 28px;
+}

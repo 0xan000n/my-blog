@@ -1,0 +1,132 @@
+body:has(.page) {
+  background: #f5a60f;
+}
+.page {
+  --maroon: #7a1420;
+  position: relative;
+  color-scheme: light;
+  background: #f5a60f;
+  color: #2f0a0c;
+}
+.page h1,
+.page h2,
+.page h3 {
+  font-family: var(--display), serif;
+}
+.hero {
+  --s: min(100vw - 20px, 100svh - 256px, 760px);
+  padding-block: 62px 60px;
+}
+.stage {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  min-height: 300px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.svg {
+  width: 100%;
+  height: 100%;
+}
+.band {
+  fill: none;
+  stroke: var(--maroon);
+  stroke-width: 66;
+}
+.line {
+  fill: none;
+  stroke: var(--maroon);
+  stroke-width: 2.5;
+}
+.spoke,
+.knob {
+  fill: var(--maroon);
+}
+.stud {
+  fill: #f5a60f;
+}
+.hub {
+  fill: #f5a60f;
+  stroke: var(--maroon);
+  stroke-width: 6;
+}
+.word {
+  cursor: pointer;
+  outline: none;
+}
+.word text {
+  fill: #ffc65c;
+  font-family: var(--display), serif;
+  font-size: 32px;
+  transition: fill 0.3s;
+}
+.word:hover text,
+.word[aria-pressed='true'] text {
+  fill: #fff;
+}
+.word:focus-visible text {
+  fill: #fff;
+  text-decoration: underline;
+}
+.portrait {
+  position: absolute !important;
+  inset: 50% auto auto 50%;
+  width: 37%;
+  translate: -50% -50%;
+  background: #f5a60f;
+  pointer-events: none;
+}
+.portrait img {
+  filter: grayscale(1) contrast(1.15) brightness(1.12);
+  mix-blend-mode: multiply;
+}
+.writing {
+  width: min(100% - 40px, 860px);
+  margin-inline: auto;
+  padding-block: 64px 72px;
+}
+.writing h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+.writing li {
+  border-top: 1.5px solid var(--maroon);
+}
+.writing li:last-child {
+  border-bottom: 1.5px solid var(--maroon);
+}
+.writing a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 32px;
+  padding-block: 16px;
+  transition: color 0.2s;
+}
+.writing a:hover {
+  color: var(--maroon);
+}
+.writing a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.writing h3 {
+  font-size: 21px;
+  line-height: 1.3;
+}
+.writing time {
+  flex: none;
+  font-size: 16px;
+}
+@media (max-width: 560px) {
+  .writing a {
+    flex-direction: column;
+  }
+}
