@@ -132,6 +132,14 @@ export const options = [
   { slug: 'spokes', name: 'Eight spokes', note: 'A saffron dharma wheel you can spin.' },
   { slug: 'moon', name: 'Moon phases', note: 'Eight phases around you, on a night sky.' },
   { slug: 'mantra', name: 'Mantra', note: 'Only words, circling slowly.' },
+  { slug: 'watches', name: 'Eight watches', note: 'The sun travels around you. Each identity has its hour.' },
+  { slug: 'nature', name: 'Eightfold nature', note: 'Fire, earth, water, air and space, alive behind you.' },
+]
+
+/** The options in the two groups they were asked for. */
+export const optionSets = [
+  { name: 'Zen', first: 1, options: options.slice(0, 6) },
+  { name: 'Vedanta', first: 7, options: options.slice(6) },
 ]
 
 /** "26 Jun 2026", read as a plain calendar date so it never shifts by time zone. */

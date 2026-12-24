@@ -22,7 +22,7 @@ body:has(.page) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 36px 24px;
-  margin-top: 36px;
+  margin-top: 20px;
 }
 .page img {
   width: 100%;
@@ -30,12 +30,17 @@ body:has(.page) {
   border-radius: 6px;
   box-shadow: 0 0 0 1px #0000001a;
 }
-.page h2 {
+.page h3 {
   margin-top: 12px;
   font-size: 18px;
   font-weight: 600;
 }
-.page a:hover h2 {
+.page a:hover h3 {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.page h2 {
+  margin-top: 48px;
+  font-size: 24px;
+  font-weight: 600;
 }

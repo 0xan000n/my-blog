@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { identities, intro, socials, topLinks } from './content'
 import s from './parts.module.css'
 
-const external = (href: string) =>
+export const external = (href: string) =>
   href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 
 export function prefersReducedMotion() {
@@ -38,12 +38,25 @@ export function Portrait({ className = '' }: { className?: string }) {
 }
 
 /** The words under the wheel: the one-line intro, or the identity that is selected. */
-export function Caption({ active, live = true }: { active: number | null; live?: boolean }) {
+export function Caption({
+  active,
+  live = true,
+  verse,
+}: {
+  active: number | null
+  live?: boolean
+  verse?: { text: string; source: string }
+}) {
   const id = active === null ? null : identities[active]
   return (
     <div className={s.caption} aria-live={live ? 'polite' : 'off'}>
       <div key={active ?? 'intro'} className={s.fade}>
         <h2>{id ? id.name : intro.line}</h2>
+        {!id && verse && (
+          <p>
+            {verse.text} <cite>{verse.source}</cite>
+          </p>
+        )}
         {id && (
           <p>
             {id.line}{' '}

@@ -95,3 +95,9 @@
     animation: none;
   }
 }
+.caption cite {
+  display: block;
+  font-size: 15px;
+  font-style: normal;
+  opacity: 0.82;
+}

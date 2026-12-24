@@ -6,6 +6,8 @@ import { useEffect } from 'react'
 import { options } from './content'
 import s from './Switcher.module.css'
 
+const at = (i: number) => options[(i + options.length) % options.length]
+
 /** Review aid only: flip between the options. Delete it once one is chosen. */
 export function Switcher() {
   const pathname = usePathname()
@@ -15,27 +17,27 @@ export function Switcher() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
-      const option = options[Number(e.key) - 1]
-      if (option) router.push(`/zen/${option.slug}`)
+      let next = options[Number(e.key) - 1]
+      if (current >= 0 && e.key === 'ArrowRight') next = at(current + 1)
+      if (current >= 0 && e.key === 'ArrowLeft') next = at(current - 1)
+      if (next) router.push(`/zen/${next.slug}`)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [router])
+  }, [router, current])
 
   if (current < 0) return null
   return (
     <nav className={s.bar} aria-label="Landing page options">
-      {options.map((o, i) => (
-        <Link
-          key={o.slug}
-          href={`/zen/${o.slug}`}
-          aria-current={i === current ? 'page' : undefined}
-          aria-label={`Option ${i + 1}: ${o.name}`}
-          title={o.name}
-        >
-          {i + 1}
-        </Link>
-      ))}
+      <Link href={`/zen/${at(current - 1).slug}`} aria-label={`Previous: ${at(current - 1).name}`}>
+        ←
+      </Link>
+      <span>
+        {current + 1} of {options.length}
+      </span>
+      <Link href={`/zen/${at(current + 1).slug}`} aria-label={`Next: ${at(current + 1).name}`}>
+        →
+      </Link>
       <Link href="/zen" className={s.all}>
         All
       </Link>

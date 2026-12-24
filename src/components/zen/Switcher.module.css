@@ -22,9 +22,10 @@
 .bar a:hover {
   background: #eee;
 }
-.bar a[aria-current] {
-  background: #222;
-  color: #fff;
+.bar span {
+  align-self: center;
+  min-width: 58px;
+  text-align: center;
 }
 .bar .all {
   padding-inline: 12px;
