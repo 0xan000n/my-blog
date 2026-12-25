@@ -134,6 +134,9 @@ export const options = [
   { slug: 'mantra', name: 'Mantra', note: 'Only words, circling slowly.' },
   { slug: 'watches', name: 'Eight watches', note: 'The sun travels around you. Each identity has its hour.' },
   { slug: 'nature', name: 'Eightfold nature', note: 'Fire, earth, water, air and space, alive behind you.' },
+  { slug: 'worlds', name: 'Eight worlds', note: 'Each identity is a drop of glass with a whole world inside.' },
+  { slug: 'clay', name: 'One clay', note: 'The same grains of light become a temple, a tree, a book.' },
+  { slug: 'light', name: 'Room of light', note: 'A quiet room whose opening changes shape and colour.' },
 ]
 
 /** The options in the two groups they were asked for. */

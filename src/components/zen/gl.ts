@@ -51,12 +51,14 @@ export function createPass(gl: WebGLRenderingContext, fragment: string): Pass | 
 /**
  * Runs `draw` while the canvas is on screen. With reduced motion it only draws when
  * something changes. Returns nothing if WebGL is missing; the page's ground colour stands in.
+ * With `ease`, a machine that can't keep up is given fewer pixels until it can.
  */
 export function createStage(
   canvas: HTMLCanvasElement,
   wheel: HTMLElement,
   still: boolean,
   setup: (gl: WebGLRenderingContext) => ((frame: Frame) => void) | null,
+  ease = false,
 ) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false })
   if (!gl) return null
@@ -70,7 +72,24 @@ export function createStage(
   const size: Omit<Frame, 'time'> = { width: 1, height: 1, centre: [0, 0], size: 1 }
   let raf = 0
   let visible = true
+  let detail = 1
+  let last = 0
+  let frames = 0
+  let spent = 0
+  const pace = (now: number) => {
+    const gap = now - last
+    last = now
+    if (gap > 250) return
+    spent += gap
+    if (++frames < 30) return
+    if (spent / frames > 20 && detail > 0.5) {
+      detail = Math.max(0.5, detail * 0.82)
+      measure()
+    }
+    frames = spent = 0
+  }
   const loop = (now: number) => {
+    if (ease && !still) pace(now)
     draw({ time: still ? 40 : now / 1000, ...size })
     if (visible && !still) raf = requestAnimationFrame(loop)
   }
@@ -78,15 +97,18 @@ export function createStage(
     cancelAnimationFrame(raf)
     raf = requestAnimationFrame(loop)
   }
-  const sizer = new ResizeObserver(() => {
+  const measure = () => {
     const a = canvas.getBoundingClientRect()
     const b = wheel.getBoundingClientRect()
     // Enough pixels for crisp stars, few enough for an older phone.
-    const k = Math.min(devicePixelRatio, 1.5, Math.sqrt(2.4e6 / (a.width * a.height)))
+    const k = Math.min(devicePixelRatio, 1.5, Math.sqrt(2.4e6 / (a.width * a.height))) * detail
     canvas.width = size.width = Math.max(1, Math.round(a.width * k))
     canvas.height = size.height = Math.max(1, Math.round(a.height * k))
     size.centre = [(b.left + b.width / 2 - a.left) * k, (a.bottom - b.top - b.height / 2) * k]
     size.size = b.width * k
+  }
+  const sizer = new ResizeObserver(() => {
+    measure()
     refresh()
   })
   sizer.observe(canvas)
