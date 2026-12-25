@@ -137,6 +137,9 @@ export const options = [
   { slug: 'worlds', name: 'Eight worlds', note: 'Each identity is a drop of glass with a whole world inside.' },
   { slug: 'clay', name: 'One clay', note: 'The same grains of light become a temple, a tree, a book.' },
   { slug: 'light', name: 'Room of light', note: 'A quiet room whose opening changes shape and colour.' },
+  { slug: 'sunwheel', name: 'Sun wheel', note: 'A carved stone wheel that turns as the light moves over it.' },
+  { slug: 'silk', name: 'One thread', note: 'Silk gathered around you, dyed and woven anew each time.' },
+  { slug: 'ocean', name: 'Wave and ocean', note: 'The sea in your photo, carried on past its edge.' },
 ]
 
 /** The options in the two groups they were asked for. */

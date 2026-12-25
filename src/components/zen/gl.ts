@@ -59,8 +59,9 @@ export function createStage(
   still: boolean,
   setup: (gl: WebGLRenderingContext) => ((frame: Frame) => void) | null,
   ease = false,
+  context: 'webgl' | 'webgl2' = 'webgl',
 ) {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false })
+  const gl = canvas.getContext(context, { antialias: false, alpha: false }) as WebGLRenderingContext | null
   if (!gl) return null
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)

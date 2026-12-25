@@ -7,7 +7,7 @@ import s from './page.module.css'
 export default function ZenOptions() {
   return (
     <main className={s.page}>
-      <h1>Eleven landing pages</h1>
+      <h1>Fourteen landing pages</h1>
       <p>Open one, then use the left and right arrow keys to flip between them.</p>
       {optionSets.map((set) => (
         <section key={set.name}>
