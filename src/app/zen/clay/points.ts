@@ -1,5 +1,5 @@
 import { createPass, createStage, NOISE } from '@/components/zen/gl'
-import { build } from './forms'
+import { build } from '@/components/zen/forms'
 
 const vertex = `
 precision highp float;

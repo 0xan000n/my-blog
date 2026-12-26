@@ -126,26 +126,10 @@ export const socials = [
 ]
 
 export const options = [
-  { slug: 'enso', name: 'Ensō', note: 'One brush stroke on white paper.' },
-  { slug: 'garden', name: 'Raked garden', note: 'Each identity is a stone in the sand.' },
-  { slug: 'breath', name: 'Breath', note: 'The wheel turns once per breath, over your ocean.' },
-  { slug: 'spokes', name: 'Eight spokes', note: 'A saffron dharma wheel you can spin.' },
-  { slug: 'moon', name: 'Moon phases', note: 'Eight phases around you, on a night sky.' },
-  { slug: 'mantra', name: 'Mantra', note: 'Only words, circling slowly.' },
-  { slug: 'watches', name: 'Eight watches', note: 'The sun travels around you. Each identity has its hour.' },
-  { slug: 'nature', name: 'Eightfold nature', note: 'Fire, earth, water, air and space, alive behind you.' },
-  { slug: 'worlds', name: 'Eight worlds', note: 'Each identity is a drop of glass with a whole world inside.' },
-  { slug: 'clay', name: 'One clay', note: 'The same grains of light become a temple, a tree, a book.' },
-  { slug: 'light', name: 'Room of light', note: 'A quiet room whose opening changes shape and colour.' },
-  { slug: 'sunwheel', name: 'Sun wheel', note: 'A carved stone wheel that turns as the light moves over it.' },
-  { slug: 'silk', name: 'One thread', note: 'Silk gathered around you, dyed and woven anew each time.' },
-  { slug: 'ocean', name: 'Wave and ocean', note: 'The sea in your photo, carried on past its edge.' },
-]
-
-/** The options in the two groups they were asked for. */
-export const optionSets = [
-  { name: 'Zen', first: 1, options: options.slice(0, 6) },
-  { name: 'Vedanta', first: 7, options: options.slice(6) },
+  { slug: 'clay', name: 'One clay', note: 'Grains of light drift from one form to the next.' },
+  { slug: 'sand', name: 'Sand', note: 'Solid grains that crumble to the ground and are lifted into the next form.' },
+  { slug: 'ink', name: 'Ink', note: 'Ink on paper that dissolves in water and gathers again.' },
+  { slug: 'gold', name: 'Gold', note: 'Fine gold lines that bend from one drawing into the next.' },
 ]
 
 /** "26 Jun 2026", read as a plain calendar date so it never shifts by time zone. */
@@ -157,5 +141,3 @@ export function formatDate(date: string) {
     timeZone: 'UTC',
   })
 }
-
-export const year = (date: string) => date.slice(0, 4)

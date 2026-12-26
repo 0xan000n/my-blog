@@ -32,53 +32,6 @@
 }
 .portrait img {
   object-fit: cover;
-  object-position: 50% 26%;
-  transform: scale(1.06);
-}
-
-.hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 100svh;
-}
-/* On a phone, stop short of the full screen so the writing peeks in. */
-@media (max-width: 600px) {
-  .hero {
-    min-height: min(100svh, 100vw + 300px);
-  }
-}
-
-.caption {
-  min-height: 104px;
-  width: min(100% - 32px, 460px);
-  margin-inline: auto;
-  text-align: center;
-}
-.caption h2 {
-  font-size: clamp(20px, 5.6vw, 24px);
-  line-height: 1.25;
-  text-wrap: balance;
-}
-.caption p {
-  margin-top: 6px;
-  font-size: 16px;
-  line-height: 1.5;
-  text-wrap: balance;
-}
-.caption a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  white-space: nowrap;
-}
-.fade {
-  animation: fade 0.7s ease-out;
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
 }
 
 .foot {
@@ -88,16 +41,4 @@
   gap: 4px 28px;
   padding: 24px 16px 120px;
   font-size: 16px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade {
-    animation: none;
-  }
-}
-.caption cite {
-  display: block;
-  font-size: 15px;
-  font-style: normal;
-  opacity: 0.82;
 }

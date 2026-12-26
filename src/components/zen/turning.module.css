@@ -1,11 +1,51 @@
+/* One canvas, a wheel of names around the portrait, and words in the lower corners. */
+body:has(.world) {
+  background: #060b11;
+}
 .world {
   --ring: 0.41;
+  position: relative;
+  color: #fff;
+  background: #060b11;
+  -webkit-font-smoothing: antialiased;
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(100svh, 600px);
+}
+.scene canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .wheel {
+  --s: min(100svh - 132px, 58vw, 860px);
   --turn: 0deg;
+  position: absolute;
+  top: calc(50% - var(--s) / 2);
+  left: calc(50% - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
 }
-.self.self {
+.self {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
   width: var(--portrait, 38%);
+  translate: -50% -50%;
+  border-radius: 50%;
+  cursor: pointer;
+}
+/* The horizon in the photo sits exactly at the centre of the circle. */
+.wheel .self img {
+  object-position: 50% 79%;
+  transform: none;
+  filter: grayscale(1) contrast(1.08);
 }
 .word {
   position: absolute;
@@ -28,6 +68,7 @@
 .word[aria-pressed='true'] span {
   text-decoration-color: currentColor;
 }
+.self:focus-visible,
 .word:focus-visible,
 .pause:focus-visible {
   outline: 2px solid currentColor;
@@ -107,38 +148,56 @@
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+.writing {
+  width: min(100% - max(32px, 8vw), 1120px);
+  margin-inline: auto;
+  padding-block: 96px 88px;
+}
+.writing h2 {
+  margin-bottom: 36px;
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.writing a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 28px;
+  padding-block: 20px;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.writing a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.writing h3 {
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+.writing time {
+  flex: none;
+  font-size: 16px;
+  opacity: 0.8;
+}
 @media (min-width: 761px) {
   .word {
     font-size: clamp(17px, 1.6vw, 22px);
   }
-  [data-layout='centre'] .wheel {
-    --s: min(100svh - 236px, 58vw, 800px);
-    top: 66px;
-  }
-  [data-layout='centre'] .plate {
-    inset-inline: 0;
-    bottom: 74px;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    text-align: center;
-  }
-  [data-layout='centre'] .plate h2 {
-    max-width: none;
-    font-size: clamp(30px, 3.2vw, 46px);
-  }
-  [data-layout='centre'] .side {
-    width: 580px;
-    text-wrap: balance;
-  }
-  [data-layout='centre'] .side small {
-    margin-inline: auto;
-  }
-  [data-layout='centre'] .side a {
-    display: inline;
-  }
 }
 @media (max-width: 760px) {
+  .scene {
+    min-height: 0;
+    padding: 62px 16px 84px;
+  }
+  .wheel {
+    --s: min(100vw - 18px, 460px);
+    position: relative;
+    top: 0;
+    left: 0;
+    margin: 0 calc((100% - var(--s)) / 2) 20px;
+  }
   .plate {
     position: static;
     display: block;
@@ -158,8 +217,16 @@
     min-width: 0;
     text-align: left;
   }
-  .scene {
-    padding-bottom: 84px;
+  .writing {
+    padding-block: 64px;
+  }
+  .writing h2 {
+    margin-bottom: 22px;
+  }
+}
+@media (max-width: 560px) {
+  .writing a {
+    flex-direction: column;
   }
 }
 @media (prefers-reduced-motion: reduce) {

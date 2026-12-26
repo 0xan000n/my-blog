@@ -1,0 +1,15 @@
+body:has(.page.page),
+.page.page {
+  background: #080708;
+}
+.page.page {
+  --portrait: 39%;
+}
+.page h2 {
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+/* Once the canvas has drawn the portrait into the scene, the plain picture steps aside. */
+.page canvas[data-ready] + div img {
+  opacity: 0;
+}

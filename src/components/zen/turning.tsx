@@ -1,10 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { identities, intro } from './content'
+import { formatDate, identities, intro, posts } from './content'
 import { external, Foot, Portrait, prefersReducedMotion, Top } from './parts'
-import { Writing } from './vedanta'
-import v from './vedanta.module.css'
 import s from './turning.module.css'
 
 const N = identities.length
@@ -95,18 +93,34 @@ export function useTurning() {
 
 export type Turning = ReturnType<typeof useTurning>
 
+function Writing() {
+  return (
+    <section id="writing" className={s.writing}>
+      <h2>Writing</h2>
+      <ul>
+        {posts.map((p) => (
+          <li key={p.href}>
+            <a href={p.href}>
+              <h3>{p.title}</h3>
+              <time dateTime={p.date}>{formatDate(p.date)}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export function TurningWorld({
   t: { wheel, ...t },
   className = '',
   canvas,
   verse,
-  layout = 'corners',
 }: {
   t: Turning
   className?: string
   canvas: React.Ref<HTMLCanvasElement>
   verse: { text: string; source: string }
-  layout?: 'corners' | 'centre'
 }) {
   const id = t.active === null ? null : identities[t.active]
   const leave = () => {
@@ -114,15 +128,15 @@ export function TurningWorld({
     t.cancel()
   }
   return (
-    <div id="top" className={`${v.world} ${s.world} ${className}`} data-layout={layout}>
+    <div id="top" className={`${s.world} ${className}`}>
       <Top />
       <main>
-        <section className={`${v.scene} ${s.scene}`}>
+        <section className={s.scene}>
           <canvas ref={canvas} aria-hidden="true" />
-          <div ref={wheel} className={`${v.wheel} ${s.wheel}`}>
+          <div ref={wheel} className={s.wheel}>
             <button
               type="button"
-              className={`${v.self} ${v.still} ${s.self}`}
+              className={s.self}
               aria-label="Ankit Bhatia. Return to stillness"
               onClick={() => t.choose(null)}
               onPointerMove={(e) => e.pointerType === 'mouse' && t.linger(null, 650)}
@@ -166,7 +180,7 @@ export function TurningWorld({
             {t.paused ? 'Play' : 'Pause'}
           </button>
         </section>
-        <Writing className={v.list} />
+        <Writing />
       </main>
       <Foot />
     </div>

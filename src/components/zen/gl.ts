@@ -133,8 +133,4 @@ float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return 
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return v;}
-// Holds highlights under a ceiling, so white text stays readable over them.
-vec3 hold(vec3 c,float cap,float amount){float l=dot(c,vec3(.21,.72,.07));return c*mix(1.,1./pow(1.+pow(l/cap,4.),.25),amount);}
-// 1 behind each of the eight words on the wheel, fading out softly.
-float behindWords(vec2 p){float m=0.;for(int i=0;i<8;i++){float a=float(i)*.7853982;vec2 q=(p-.41*vec2(sin(a),cos(a)))/vec2(.105,.045);m=max(m,exp(-pow(dot(q,q),1.5)*.5));}return m;}
 `
